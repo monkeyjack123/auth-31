@@ -10,7 +10,7 @@ class SessionsController < ApplicationController
     # 2. if the user exists -> check if they know their password
     if @user!=nil#user exists
     # 3. if they know their password -> login is successful
-      if @user ["password"]==params["password"]
+      if @user["password"]==params["password"]
        flash["notice"] = "Welcome."
        redirect_to "/companies"  
       else
@@ -23,6 +23,7 @@ class SessionsController < ApplicationController
     flash["notice"] = "Nooo."
     redirect_to "/login"
   end
+end
 
   def destroy
     # logout the user
