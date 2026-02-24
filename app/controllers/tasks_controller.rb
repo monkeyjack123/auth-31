@@ -4,6 +4,7 @@ class TasksController < ApplicationController
   end
 
   def create
+    #make sure tasks are for a user
     @task = Task.new
     @task["description"] = params["description"]
     @task.save
